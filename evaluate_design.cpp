@@ -1,0 +1,58 @@
+
+#include <iostream>
+using namespace std;
+
+// BAD DESIGN
+class BadBankAccount {
+public:
+    double balance;
+
+    BadBankAccount() {
+        balance = 0.0;
+    }
+};
+
+// GOOD DESIGN
+class GoodBankAccount {
+private:
+    double balance;
+
+public:
+    GoodBankAccount() {
+        balance = 0.0;
+    }
+
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        } else {
+            cout << "Invalid deposit amount!" << endl;
+        }
+    }
+
+    double getBalance() {
+        return balance;
+    }
+};
+
+int main() {
+    cout << "--- Testing BAD Design ---" << endl;
+
+    BadBankAccount badAccount;
+
+    badAccount.balance = -5000;
+
+    cout << "Bad Account Balance: "
+         << badAccount.balance << endl;
+
+    cout << "\n--- Testing GOOD Design ---" << endl;
+
+    GoodBankAccount goodAccount;
+
+    goodAccount.deposit(1000);
+
+    cout << "Good Account Balance: "
+         << goodAccount.getBalance() << endl;
+
+    return 0;
+}
